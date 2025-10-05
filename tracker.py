@@ -1,42 +1,55 @@
-import streamlit as st
-import matplotlib.pyplot as plt
+import math
+math
 
-st.set_page_config(page_title="Jay's Monopoly Tracker", layout="wide")
-st.title("🎩 WELCOME TO JAY'S MONOPOLY")
+def start():
+    print ("Welcome To Jay's Monopoly Tracker")
+    print("")
 
-# --- Player setup ---
-name = st.text_input("Name:", "Jay")
+    setSettings()
+    homeScreen()
 
-# --- Session state for money ---
-if "cash" not in st.session_state:
-    st.session_state.cash = 1500
-if "history" not in st.session_state:
-    st.session_state.history = [st.session_state.cash]
+def setSettings():
+    global liquidCash
+    global Networth
+    liquidCash = 1500
+    Networth = 1500
 
-st.markdown("### 💰 Cash Controls")
-col1, col2, col3 = st.columns(3)
+def addCash():
+    cash = cash + int(input("How much would you like to add: "))
 
-with col1:
-    if st.button("➕ Add Cash"):
-        st.session_state.cash += 100
-with col2:
-    if st.button("➖ Remove Cash"):
-        st.session_state.cash = max(0, st.session_state.cash - 100)
-with col3:
-    new_value = st.number_input("Set Cash =", value=st.session_state.cash, step=10)
-    if st.button("✅ Update Cash"):
-        st.session_state.cash = int(new_value)
+def removeCash():
+    cash = cash - int(input("How much would you like to remove: "))
 
-# Update history
-st.session_state.history.append(st.session_state.cash)
+def setCash():
+    cash = int(input("How much would you like to add: "))
 
-st.subheader(f"💵 Liquid Cash: £{st.session_state.cash}")
-st.subheader(f"🌐 Net Worth: £{st.session_state.cash} (for now same as cash)")
+def addProperty():
+    remainingProperty = ["Old Kent Road", "Whitechapel Road", "The Angel, Islington", "Euston Road", "Pentonville Road", "Pall Mall", "Whitehall", "Northumberland Avenue", "Bow Street", "Marlborough Street", "Vine Street", "Strand", "Fleet Street", "Trafalgar Square", "Leicester Square", "Coventry Street", "Piccadilly", "Regent Street", "Oxford Street", "Bond Street", "Park Lane", "Mayfair", "King’s Cross Station", "Marylebone Station", "Fenchurch St Station", "Liverpool St Station", "Electric Company", "Water Works"]
 
-# --- Chart ---
-fig, ax = plt.subplots()
-ax.plot(st.session_state.history, marker="o")
-ax.set_xlabel("Turn")
-ax.set_ylabel("Money (£)")
-ax.set_title("Net Worth Over Time")
-st.pyplot(fig)
+def removeProperty():
+    print ("hi")
+
+def homeScreen():
+    print("Name: Jay")
+    print("")
+    print ("Cash:", liquidCash)
+    print("")
+    print("1. Add Cash")
+    print("2. Remove Cash")
+    print("3. Set Cash")
+    print("4. Add Properties")
+    print("5. Remove Properties")
+    print("6. Show Properties")
+    print("7. Add House / Hotel")
+    print
+
+def getChoice():
+    print("hi")
+
+
+def showProperties():
+    print ("hi")
+
+start()
+
+#ToDo
